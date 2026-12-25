@@ -1,149 +1,226 @@
-# Dattier Disease Detection — App complète
+# 🌴 Dattier App V2 — Intelligent Date Palm Disease Diagnosis
 
-Application de gestion des diagnostics de maladies du palmier dattier
-(base de données, dashboard, login), construite en s'appuyant sur le
-modèle ResNet18 déjà entraîné dans le projet de stage.
+**A full-stack AI-powered platform for date palm disease diagnosis and agricultural management.**
 
-## Sprint 0 — ce qui est en place
+## 📌 Project Overview
 
-- `docker-compose.yml` : Postgres+PostGIS + backend FastAPI (léger, adapté à 8 Go de RAM)
-- Backend FastAPI minimal avec un endpoint `/health` qui vérifie la vraie connexion DB
-- Structure de dossiers prête à accueillir les sprints suivants (modèles DB, auth, inférence ML)
+Dattier App V2 is a web-based application designed to facilitate the diagnosis of date palm diseases through artificial intelligence and provide tools for agricultural management.
 
-## Démarrer
+The application builds upon a previously trained **ResNet18 deep learning model** developed during an internship project and integrates it into a complete software architecture.
 
-1. Copier le fichier d'environnement :
-   ```bash
-   cp .env.example .env
-   ```
-   (tu peux laisser les valeurs par défaut pour le développement local)
+It combines image-based disease diagnosis, image quality assessment, Out-of-Distribution (OOD) detection, prediction calibration, and Grad-CAM visualization with a database-backed management platform.
 
-2. Copier tes 4 artefacts de modèle dans `backend/app/ml/artifacts/`
-   (voir le README dans ce dossier — pas obligatoire pour le Sprint 0,
-   nécessaire à partir du Sprint 2)
+## 🎯 Main Objectives
 
-3. Lancer :
-   ```bash
-   docker compose up --build
-   ```
+- Automate date palm disease diagnosis from uploaded images.
+- Integrate an existing trained ResNet18 model into a REST API.
+- Assess input image quality before diagnosis.
+- Detect images that differ significantly from the model's training distribution.
+- Improve prediction reliability through probability calibration.
+- Provide visual explanations using Grad-CAM.
+- Manage users, regions, agricultural parcels, and diagnostic history.
+- Provide dashboards for monitoring diagnostic activities.
 
-4. Vérifier que tout fonctionne :
-   - http://localhost:8000/ → message de bienvenue
-   - http://localhost:8000/health → `{"api": "ok", "database": "ok"}`
-   - http://localhost:8000/docs → documentation Swagger auto-générée
+## 🏗️ System Architecture
 
-Si `/health` répond `"database": "ok"`, le Sprint 0 est validé : l'API
-et Postgres communiquent correctement à l'intérieur de Docker.
+The application follows a modular architecture based on three main components:
 
-## Arrêter proprement
-
-```bash
-docker compose down          # arrête les conteneurs, garde les données
-docker compose down -v       # arrête ET supprime les données Postgres (reset complet)
+```text
+                 DATTIER APP V2
+                       |
+          +------------+------------+
+          |                         |
+      FRONTEND                   BACKEND
+      React + Vite              FastAPI
+          |                         |
+          |                 +-------+-------+
+          |                 |               |
+          |             REST API        ML ENGINE
+          |                 |               |
+          |             Services       ResNet18
+          |                 |          OOD Detection
+          |                 |          Image Quality
+          |                 |          Calibration
+          |                 |          Grad-CAM
+          |                 |
+          |             SQLAlchemy
+          |                 |
+          +------------+----+
+                       |
+                 PostgreSQL
+                    + PostGIS
 ```
 
-## Sprint 1 — Base de données & authentification
+## 🧠 Artificial Intelligence Pipeline
 
-Ajouté : modèles SQLAlchemy (`User`, `Region`, `Parcelle`, `Prediction`),
-migrations Alembic, endpoints d'authentification JWT (`/register`, `/login`, `/me`).
+The AI inference engine integrates several complementary components:
 
-### 1. Générer une vraie clé secrète pour le JWT
+1. **Image Preprocessing:** prepares uploaded images for model inference.
+2. **Image Quality Assessment:** evaluates the quality of input images.
+3. **OOD Detection:** identifies images that may be outside the model's training distribution.
+4. **ResNet18 Inference:** generates disease predictions.
+5. **Probability Calibration:** adjusts predicted probabilities.
+6. **Grad-CAM Visualization:** generates visual explanations of model predictions.
+
+The trained model and its associated artifacts are stored locally and are not distributed through this repository.
+
+## ⚙️ Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Python, FastAPI |
+| Deep Learning | PyTorch, ResNet18 |
+| Image Processing | Pillow, OpenCV, NumPy |
+| Explainable AI | Grad-CAM |
+| Database | PostgreSQL, PostGIS |
+| ORM | SQLAlchemy |
+| Migrations | Alembic |
+| Authentication | JWT |
+| Deployment | Docker, Docker Compose |
+
+## 📂 Project Structure
+
+```text
+dattier-app/
+│
+├── backend/
+│   ├── alembic/                 # Database migrations
+│   ├── app/
+│   │   ├── api/                 # REST API endpoints
+│   │   ├── core/                # Configuration and security
+│   │   ├── db/                  # Database models and sessions
+│   │   ├── ml/                  # AI inference engine
+│   │   │   ├── artifacts/       # Local model artifacts
+│   │   │   ├── inference.py
+│   │   │   ├── preprocessing.py
+│   │   │   ├── image_quality.py
+│   │   │   ├── ood_detection.py
+│   │   │   ├── calibration.py
+│   │   │   └── visualization.py
+│   │   ├── schemas/             # Pydantic schemas
+│   │   ├── scripts/
+│   │   ├── services/            # Business logic
+│   │   └── main.py
+│   ├── Dockerfile
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── lib/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## 🚀 Installation and Execution
+
+### Prerequisites
+
+- Docker and Docker Compose
+- Git
+- Python 3.11+ (for local development)
+- Node.js and npm (for local frontend development)
+
+### 1. Clone the repository
 
 ```bash
-python3 -c "import secrets; print(secrets.token_hex(32))"
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd dattier-app
 ```
-Colle le résultat dans `.env` à la place de `SECRET_KEY`.
 
-### 2. Relancer les conteneurs (pour installer les nouvelles dépendances)
+### 2. Configure environment variables
+
+```bash
+cp .env.example .env
+```
+
+Update the environment variables when necessary.
+
+For production, generate a secure JWT secret and configure appropriate database credentials.
+
+### 3. Configure ML artifacts
+
+Place the following four files inside:
+
+`backend/app/ml/artifacts/`
+
+- `best_model.pt`
+- `ood_reference.pt`
+- `quality_thresholds.pkl`
+- `temperature.json`
+
+These files are not included in the GitHub repository.
+
+Refer to `backend/app/ml/artifacts/README.md` for details.
+
+### 4. Build and start the application
 
 ```bash
 docker compose up --build
 ```
 
-### 3. Créer et appliquer la première migration
+### 5. Access the application
 
-Dans un **autre terminal**, pendant que les conteneurs tournent :
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:8000 |
+| API Documentation | http://localhost:8000/docs |
+| Health Check | http://localhost:8000/health |
+
+The frontend port depends on the Docker Compose configuration.
+
+## 🗄️ Database Migrations
+
+Apply database migrations using Alembic:
 
 ```bash
-docker compose exec backend alembic revision --autogenerate -m "create initial tables"
 docker compose exec backend alembic upgrade head
 ```
 
-La première commande génère le fichier de migration dans
-`backend/alembic/versions/` (à committer dans git). La seconde crée
-réellement les tables dans Postgres.
+## 🔐 Security
 
-### 4. Tester l'authentification
+- JWT-based authentication.
+- Password hashing.
+- Environment-based configuration.
+- Sensitive files excluded from version control.
+- Model artifacts stored outside the public repository.
 
-Via `http://localhost:8000/docs` (Swagger), ou en ligne de commande :
+## 🛠️ Development Roadmap
 
-```bash
-# Créer un compte
-curl -X POST http://localhost:8000/api/v1/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"email":"test@example.com","password":"motdepasse123","full_name":"Test User"}'
+| Sprint | Description |
+|---|---|
+| Sprint 0 | Docker infrastructure, PostgreSQL/PostGIS and FastAPI health check |
+| Sprint 1 | Database models, Alembic migrations and JWT authentication |
+| Sprint 2 | AI inference engine, image quality, OOD detection, calibration and diagnostic API |
+| Sprint 3 | Frontend integration, dashboard and diagnostic management improvements |
+| Sprint 4 | Testing, validation and deployment improvements |
 
-# Se connecter (récupère un token JWT)
-curl -X POST http://localhost:8000/api/v1/auth/login \
-  -F "username=test@example.com" \
-  -F "password=motdepasse123"
+## 📌 Project Context
 
-# Utiliser le token pour accéder à une route protégée
-curl http://localhost:8000/api/v1/auth/me \
-  -H "Authorization: Bearer <TOKEN_RECU_CI-DESSUS>"
-```
+This application is an evolution of an academic/internship deep learning project focused on date palm disease detection.
 
-Si `/auth/me` te renvoie bien tes infos utilisateur, le Sprint 1 est validé.
+Version 2 extends the original machine learning work into a complete web-based decision-support platform.
 
-## Sprint 2 — Endpoint d'inférence
+## 👨‍💻 Author
 
-### Étape 2.1 — Fichiers à fusionner dans ton projet local
+Developed as an academic and engineering project combining:
 
-Remplace/ajoute ces fichiers dans ton projet `dattier-app/` existant
-(tes 4 artefacts + ton visualization.py déjà en place ne bougent pas) :
+- Artificial Intelligence
+- Deep Learning
+- Computer Vision
+- Full-Stack Development
+- Database Engineering
 
-- backend/app/ml/ood_detection.py       (NOUVEAU)
-- backend/app/ml/image_quality.py       (NOUVEAU)
-- backend/app/ml/calibration.py         (NOUVEAU)
-- backend/app/ml/transfer_learning.py   (NOUVEAU)
-- backend/app/ml/preprocessing.py       (NOUVEAU)
-- backend/app/ml/visualization.py       (REMPLACE ta version — version allégée
-  sans matplotlib, voir la docstring en haut du fichier pour le détail)
-- backend/app/ml/inference.py           (NOUVEAU — le moteur d'inférence)
-- backend/requirements.txt              (REMPLACE — ajoute numpy/pillow/opencv)
-- backend/Dockerfile                    (REMPLACE — ajoute torch CPU-only)
-- docker-compose.yml                    (REMPLACE — RAM backend 1G -> 2G)
+---
 
-#### Tester cette étape
-
-```bash
-docker compose up --build
-```
-
-Ça va prendre plus de temps que d'habitude (installation de PyTorch).
-Une fois démarré, teste que l'API se charge toujours normalement :
-
-```bash
-curl http://localhost:8000/health
-```
-
-Puis vérifie que le moteur d'inférence charge bien tes VRAIS artefacts,
-en exécutant ceci dans le conteneur :
-
-```bash
-docker compose exec backend python3 -c "
-from app.ml.inference import get_inference_engine
-engine = get_inference_engine()
-print('Modèle chargé avec succès')
-print('Classes :', engine.__class__.__module__)
-"
-```
-
-Si tu vois "Modèle chargé avec succès" sans erreur, l'étape 2.1 est
-validée : tes 4 vrais artefacts se chargent correctement dans l'API.
-
-### Étape 2.2 — 
-
-L'endpoint `POST /api/v1/predictions` qui reçoit une image uploadée,
-appelle `engine.run()`, sauvegarde l'image + le Grad-CAM sur disque,
-et enregistre le résultat dans la table `predictions`.
+**Dattier App V2 — From Deep Learning Model to Intelligent Agricultural Application.**
