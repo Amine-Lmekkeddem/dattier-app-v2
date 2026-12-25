@@ -79,3 +79,7 @@ logs/
 backups/
 *.sql
 *.dump
+
+# Tous les artefacts du modèle sauf le README
+backend/app/ml/artifacts/*
+!backend/app/ml/artifacts/README.md

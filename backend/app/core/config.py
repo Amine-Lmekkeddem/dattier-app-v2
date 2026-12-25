@@ -1,25 +1,29 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     """
-    Configuration de l'application, chargée depuis les variables
-    d'environnement (injectées par docker-compose depuis .env).
+    Configuration de l'application.
+    Les variables sont chargées depuis l'environnement
+    ou le fichier .env en développement local.
     """
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
     # Base de données
     DATABASE_URL: str
 
-    # Auth (utilisé à partir du Sprint 1)
-    SECRET_KEY: str = "dev_secret_change_me"
+    # Authentification JWT
+    SECRET_KEY: str
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
-    # Métadonnées de l'app
+    # Métadonnées
     PROJECT_NAME: str = "Dattier Disease Detection API"
     API_V1_PREFIX: str = "/api/v1"
-
-    class Config:
-        env_file = ".env"
 
 
 settings = Settings()

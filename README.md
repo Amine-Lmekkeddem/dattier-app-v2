@@ -2,37 +2,44 @@
 
 **A full-stack AI-powered application for date palm disease diagnosis and agricultural management.**
 
-## 1. Project Overview
+## 📌 1. Project Overview
 
 Dattier App V2 is the second phase of a three-phase project dedicated to intelligent date palm disease diagnosis.
 
-This phase transforms the initial AI model into a complete web application integrating artificial intelligence, diagnostic management, geographical information and database management.
+It transforms the deep learning model developed in Phase 1 into a complete web application, combining AI-powered image analysis with agricultural management functionalities.
 
-The application allows users to analyze date palm images, obtain AI-assisted diagnoses, manage agricultural parcels and regions, and monitor diagnostic history through an interactive interface.
+The platform integrates a ResNet18 model through a REST API and provides image quality assessment, Out-of-Distribution (OOD) detection, probability calibration, and Grad-CAM visualization.
 
-## 2. Project Objectives
+It also provides a database-backed environment for managing diagnostic activities and agricultural information.
 
-- Integrate the trained ResNet18 model into a complete application.
-- Automate the diagnosis of date palm diseases from images.
-- Provide an interface for managing diagnostic results.
-- Organize agricultural data through regions and parcels.
-- Maintain diagnostic history and associated information.
-- Provide an administrative dashboard for application management.
+## 🎯 2. Project Objectives
 
-## 3. Main Features
+- Integrate the trained ResNet18 model into a complete web application.
+- Provide image-based date palm disease diagnosis.
+- Assess image quality before performing inference.
+- Detect potentially out-of-distribution images.
+- Improve prediction reliability through probability calibration.
+- Explain predictions using Grad-CAM.
+- Manage users, regions, agricultural parcels, and diagnostic history.
+- Provide dashboards for monitoring diagnostic activities.
+- Establish a reusable architecture for future platform integration.
+
+## 🚀 3. Main Features
 
 ### AI-powered Disease Diagnosis
 - Image upload and analysis.
 - Integration of the trained deep learning model.
-- Prediction of date palm diseases.
-- Diagnostic visualization using Grad-CAM.
-- Storage of prediction results.
+- Image quality assessment.
+- OOD detection.
+- Prediction probability calibration.
+- Grad-CAM visualization.
+- Storage of diagnostic results.
 
 ### User Management
 - User authentication.
 - JWT-based authentication.
 - User account management.
-- Role-based access where configured.
+- Role-based access management.
 
 ### Agricultural Management
 - Region management.
@@ -50,61 +57,100 @@ The application allows users to analyze date palm images, obtain AI-assisted dia
 - Diagnostic statistics.
 - Management of users and agricultural information.
 
-## 4. System Architecture
+## 🧠 4. Artificial Intelligence Pipeline
 
-The application follows a full-stack architecture composed of three main layers.
+The application integrates the inference pipeline developed in Phase 1.
 
-**Frontend**
-- React
-- Vite
-- Tailwind CSS
+### Diagnostic Workflow
 
-**Backend**
-- Python
-- FastAPI
-- SQLAlchemy
-- Alembic
-- JWT Authentication
+```text
+         Uploaded Image
+                |
+                v
+       Image Preprocessing
+                |
+                v
+      Image Quality Assessment
+                |
+                v
+         OOD Detection
+                |
+                v
+        ResNet18 Inference
+                |
+                v
+      Probability Calibration
+                |
+                v
+             Grad-CAM
+                |
+                v
+        Diagnostic Result
+                |
+                v
+         Database Storage
+```
 
-**Database**
-- PostgreSQL
-- PostGIS
+### AI Components
 
-**Artificial Intelligence**
-- PyTorch
-- ResNet18
-- Image preprocessing
-- Model inference
-- Grad-CAM visualization
-- Image quality analysis
+| Component | Description |
+|---|---|
+| ResNet18 | Predicts the date palm disease or deficiency |
+| Image Quality | Evaluates the quality of the input image |
+| OOD Detection | Identifies potentially out-of-distribution images |
+| Calibration | Adjusts prediction probabilities |
+| Grad-CAM | Provides visual explanations of predictions |
 
-## 5. AI Diagnosis Pipeline
+The trained model and its associated artifacts are stored locally and are not distributed through this repository.
 
-The diagnosis process follows these main steps:
+Refer to `backend/app/ml/artifacts/README.md` for model artifact instructions.
 
-1. Image upload by the user.
-2. Image preprocessing.
-3. Image quality assessment.
-4. Deep learning inference using the trained ResNet18 model.
-5. Generation of prediction results.
-6. Grad-CAM visualization to support interpretation.
-7. Storage of the diagnostic result in the database.
+## 🏗️ 5. System Architecture
 
-## 6. Technologies Used
+The application follows a modular full-stack architecture composed of frontend, backend, AI and database layers.
+
+```text
+                 DATTIER APP V2
+                       |
+          +------------+------------+
+          |                         |
+       FRONTEND                  BACKEND
+     React + Vite                FastAPI
+          |                         |
+          |                      REST API
+          |                         |
+          |              +----------+----------+
+          |              |                     |
+          |        Business Logic          ML Engine
+          |              |                     |
+          |         SQLAlchemy              ResNet18
+          |                                OOD Detection
+          |                                Image Quality
+          |                                Calibration
+          |                                Grad-CAM
+          |              |
+          +--------------+
+                         |
+                   PostgreSQL
+                     + PostGIS
+```
+
+## 🛠️ 6. Technologies Used
 
 | Component | Technologies |
 |---|---|
 | Frontend | React, Vite, Tailwind CSS |
 | Backend | Python, FastAPI |
+| Deep Learning | PyTorch, ResNet18 |
+| Image Processing | Pillow, OpenCV, NumPy |
+| Explainable AI | Grad-CAM |
 | Database | PostgreSQL, PostGIS |
 | ORM | SQLAlchemy |
 | Migrations | Alembic |
 | Authentication | JWT |
-| Deep Learning | PyTorch, ResNet18 |
-| Visualization | Grad-CAM |
 | Deployment | Docker, Docker Compose |
 
-## 7. Project Structure
+## 📁 7. Project Structure
 
 ```text
 dattier-app/
@@ -115,63 +161,60 @@ dattier-app/
 │   │   ├── core/
 │   │   ├── db/
 │   │   ├── ml/
-│   │   │   └── artifacts/
+│   │   │   ├── artifacts/
+│   │   │   ├── inference.py
+│   │   │   ├── preprocessing.py
+│   │   │   ├── image_quality.py
+│   │   │   ├── ood_detection.py
+│   │   │   ├── calibration.py
+│   │   │   └── visualization.py
 │   │   ├── schemas/
 │   │   ├── scripts/
 │   │   └── services/
 │   ├── requirements.txt
 │   └── Dockerfile
-│
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
 │   │   ├── context/
 │   │   ├── lib/
 │   │   └── pages/
-│   ├── package.json
-│   └── vite.config.js
-│
+│   └── package.json
 ├── docs/
 │   └── screenshots/
-│
 ├── docker-compose.yml
 ├── .env.example
+├── .gitignore
 └── README.md
 ```
 
-## 8. Installation and Configuration
+## 🚀 8. Installation and Configuration
 
 ### Prerequisites
 
-- Python
-- Node.js and npm
-- Docker and Docker Compose
 - Git
+- Docker and Docker Compose
+- Python 3.11+
+- Node.js and npm
 
-### Clone the repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Amine-Lmekkeddem/dattier-app-v2.git
 cd dattier-app-v2
 ```
 
-### Configure environment variables
+### 2. Configure environment variables
 
 ```bash
 cp .env.example .env
 ```
 
-Configure the database connection and application security settings in `.env`.
+Configure the database connection, security settings, and other required environment variables.
 
-Generate a secure JWT secret key:
+For production, use secure credentials and a strong JWT secret.
 
-```bash
-python -c "import secrets; print(secrets.token_hex(32))"
-```
-
-Add the generated key to the appropriate environment variable.
-
-### Configure AI model artifacts
+### 3. Configure AI model artifacts
 
 Place the required trained model artifacts in:
 
@@ -179,39 +222,36 @@ Place the required trained model artifacts in:
 backend/app/ml/artifacts/
 ```
 
-Refer to the documentation in that directory for the required files.
+These artifacts are not included in the public repository.
 
-## 9. Running the Application
+Refer to `backend/app/ml/artifacts/README.md` for the required files and configuration instructions.
 
-Build and start the application:
+### 4. Build and start the application
 
 ```bash
 docker compose up --build
 ```
 
-Check the backend health:
+### 5. Access the application
 
-```text
-http://localhost:8000/health
-```
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:8000 |
+| API Documentation | http://localhost:8000/docs |
+| Health Check | http://localhost:8000/health |
 
-Access the interactive API documentation:
+The frontend port depends on the Docker Compose configuration.
 
-```text
-http://localhost:8000/docs
-```
-
-The frontend address depends on the port configured in the Vite service.
-
-To stop the application:
+### Stop the application
 
 ```bash
 docker compose down
 ```
 
-## 10. Application Screenshots
+## 📸 9. Application Screenshots
 
-Application screenshots are available in `docs/screenshots/`.
+Screenshots of the application are available in `docs/screenshots/`.
 
 ### Application Dashboard
 
@@ -237,36 +277,87 @@ Application screenshots are available in `docs/screenshots/`.
 
 ![Users Management](docs/screenshots/users.png)
 
-## 11. API Documentation
+## 📚 10. API Documentation
 
 The backend exposes REST API endpoints through FastAPI.
 
 Interactive API documentation is available at:
 
-```text
 http://localhost:8000/docs
-```
 
-## 12. Database Management
+## 🗄️ 11. Database Management
 
-The application uses PostgreSQL with PostGIS to manage application data and geographical information.
+The application uses PostgreSQL with PostGIS for relational and geographic data management.
 
 SQLAlchemy handles database interactions, while Alembic manages schema migrations.
 
-## 13. Three-Phase Project Architecture
+Apply migrations using:
 
-The complete project is organized into three complementary phases:
+```bash
+docker compose exec backend alembic upgrade head
+```
 
-- **Phase 1 — Dattier Disease Detection:** Development and training of the deep learning model.
-- **Phase 2 — Dattier App V2:** Integration of the AI model into a full-stack application for diagnosis and agricultural management.
-- **Phase 3 — PalmierScan:** Development of an extended platform with a public diagnosis portal, administration dashboard and continuous learning capabilities.
+## 🔐 12. Security
 
-Each phase builds upon the previous work while maintaining a modular project architecture.
+The application integrates several security mechanisms:
 
-## Author
+- JWT-based authentication.
+- Password hashing.
+- Environment-based configuration.
+- Role-based access management.
+- Sensitive files excluded from version control.
+- Model artifacts stored outside the public repository.
+
+## 🔗 13. Integration with Other Project Phases
+
+Dattier App V2 is part of a larger three-phase project architecture.
+
+| Phase | Project | Main Responsibility |
+|---|---|---|
+| Phase 1 | Dattier Disease Detection | Deep learning model and inference pipeline |
+| Phase 2 | Dattier App V2 | Full-stack application and agricultural management |
+| Phase 3 | PalmierScan | Public diagnosis platform and continuous learning |
+
+Related repositories:
+
+- **Phase 1 — Dattier Disease Detection:** [Deep learning model and inference pipeline](https://github.com/Amine-Lmekkeddem/dattier-ml)
+- **Phase 2 — Dattier App V2:** Current repository.
+- **Phase 3 — PalmierScan:** [Public diagnosis platform](https://github.com/Amine-Lmekkeddem/dattier-platform)
+
+The integration between phases enables the reuse of the trained AI model while keeping each application independently maintainable.
+
+## ⚠️ 14. Limitations
+
+- Diagnosis reliability depends on the quality and representativeness of the training dataset.
+- Predictions may be less reliable on images from environments different from the training data.
+- OOD detection does not guarantee the identification of every unfamiliar image.
+- Grad-CAM provides visual explanations, not proof of biological causality.
+- The application is a decision-support tool and does not replace an agricultural expert.
+
+## 🛣️ 15. Development Roadmap
+
+| Sprint | Description |
+|---|---|
+| Sprint 0 | Docker infrastructure, PostgreSQL/PostGIS and FastAPI health check |
+| Sprint 1 | Database models, migrations and JWT authentication |
+| Sprint 2 | AI inference engine and diagnostic API |
+| Sprint 3 | Frontend integration and diagnostic management |
+| Sprint 4 | Testing, validation and deployment improvements |
+
+## 👨‍💻 Author
 
 **Amine**
 
 Master's student in Artificial Intelligence and Data Science.
 
-Project: Intelligent Date Palm Disease Diagnosis.
+Project combining:
+- Artificial Intelligence
+- Deep Learning
+- Computer Vision
+- Full-Stack Development
+- Database Engineering
+- Geographic Information Systems
+
+---
+
+**Dattier App V2 — From AI Model to Intelligent Agricultural Management.**
