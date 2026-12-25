@@ -281,9 +281,9 @@ The application integrates several security mechanisms:
 
 Dattier App V2 is part of a larger project architecture.
 
-- **Phase 1 — Dattier Disease Detection:** [Deep learning model and inference pipeline](PHASE_1_GITHUB_URL)
+- **Phase 1 — Dattier Disease Detection:** [Deep learning model and inference pipeline](https://github.com/Amine-Lmekkeddem/dattier-ml.git)
 - **Phase 2 — Dattier App V2:** Current repository.
-- **Phase 3 — PalmierScan:** [Public diagnosis platform](https://github.com/Amine/dattier-platform)
+- **Phase 3 — PalmierScan:** [Public diagnosis platform](https://github.com/Amine-Lmekkeddem/dattier-platform.git)
 
 The integration between phases enables the reuse of the trained AI model while keeping each application independently maintainable.
 
