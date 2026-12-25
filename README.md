@@ -2,7 +2,7 @@
 
 **A full-stack AI-powered application for date palm disease diagnosis and agricultural management.**
 
-## 📌 Project Overview
+## 📌 1. Project Overview
 
 Dattier App V2 is the second phase of a three-phase project dedicated to intelligent date palm disease diagnosis.
 
@@ -12,66 +12,83 @@ The platform integrates a ResNet18 model through a REST API and provides image q
 
 It also provides a database-backed environment for managing diagnostic activities and agricultural information.
 
-## 🎯 Project Objectives
+## 🎯 2. Project Objectives
 
 - Integrate the trained ResNet18 model into a complete web application.
 - Provide image-based date palm disease diagnosis.
 - Assess image quality before performing inference.
-- Detect images outside the model's training distribution.
+- Detect potentially out-of-distribution images.
 - Improve prediction reliability through probability calibration.
 - Explain predictions using Grad-CAM.
 - Manage users, regions, agricultural parcels, and diagnostic history.
 - Provide dashboards for monitoring diagnostic activities.
 - Establish a reusable architecture for future platform integration.
 
-## 🏗️ Three-Phase Project Architecture
+## 🚀 3. Main Features
 
-The overall project is organized into three independent but interconnected phases.
+### AI-powered Disease Diagnosis
+- Image upload and analysis.
+- Integration of the trained deep learning model.
+- Image quality assessment.
+- OOD detection.
+- Prediction probability calibration.
+- Grad-CAM visualization.
+- Storage of diagnostic results.
 
-| Phase | Project | Main responsibility |
-|---|---|---|
-| Phase 1 | Dattier Disease Detection | Deep learning model and inference pipeline |
-| Phase 2 | Dattier App V2 | Full-stack application and agricultural management |
-| Phase 3 | PalmierScan | Public diagnosis platform and continuous learning |
+### User Management
+- User authentication.
+- JWT-based authentication.
+- User account management.
+- Role-based access management.
 
-The phases are connected through the AI model and its versioned artifacts.
+### Agricultural Management
+- Region management.
+- Agricultural parcel management.
+- Organization of geographical information.
 
-- **Phase 1:** develops and exports the trained model.
-- **Phase 2:** integrates the model into a business-oriented application.
-- **Phase 3:** extends the diagnosis service into a public platform.
+### Diagnostic Management
+- Diagnostic history.
+- Prediction result consultation.
+- Diagnostic information management.
+- Expert feedback management.
 
-## 🧠 Artificial Intelligence Pipeline
+### Administrative Dashboard
+- Overview of application activity.
+- Diagnostic statistics.
+- Management of users and agricultural information.
+
+## 🧠 4. Artificial Intelligence Pipeline
 
 The application integrates the inference pipeline developed in Phase 1.
 
-### Diagnostic workflow
+### Diagnostic Workflow
 
 ```text
-          Uploaded Image
-                 |
-                 v
-        Image Preprocessing
-                 |
-                 v
-       Image Quality Assessment
-                 |
-                 v
-          OOD Detection
-                 |
-                 v
-         ResNet18 Inference
-                 |
-                 v
-       Probability Calibration
-                 |
-                 v
-          Grad-CAM
-                 |
-                 v
-       Diagnostic Result
-                 |
-                 v
-        Database Storage
+         Uploaded Image
+                |
+                v
+       Image Preprocessing
+                |
+                v
+      Image Quality Assessment
+                |
+                v
+         OOD Detection
+                |
+                v
+        ResNet18 Inference
+                |
+                v
+      Probability Calibration
+                |
+                v
+             Grad-CAM
+                |
+                v
+        Diagnostic Result
+                |
+                v
+         Database Storage
 ```
 
 ### AI Components
@@ -86,9 +103,11 @@ The application integrates the inference pipeline developed in Phase 1.
 
 The trained model and its associated artifacts are stored locally and are not distributed through this repository.
 
-## 🏛️ System Architecture
+Refer to `backend/app/ml/artifacts/README.md` for model artifact instructions.
 
-The application follows a modular full-stack architecture.
+## 🏗️ 5. System Architecture
+
+The application follows a modular full-stack architecture composed of frontend, backend, AI and database layers.
 
 ```text
                  DATTIER APP V2
@@ -96,27 +115,27 @@ The application follows a modular full-stack architecture.
           +------------+------------+
           |                         |
        FRONTEND                  BACKEND
-      React + Vite                FastAPI
+     React + Vite                FastAPI
           |                         |
-          |                    REST API
+          |                      REST API
           |                         |
           |              +----------+----------+
           |              |                     |
-          |         Business Logic          ML Engine
+          |        Business Logic          ML Engine
           |              |                     |
           |         SQLAlchemy              ResNet18
-          |              |                  OOD Detection
-          |              |                  Image Quality
-          |              |                  Calibration
-          |              |                  Grad-CAM
+          |                                OOD Detection
+          |                                Image Quality
+          |                                Calibration
+          |                                Grad-CAM
           |              |
-          +--------------+ 
+          +--------------+
                          |
                    PostgreSQL
                      + PostGIS
 ```
 
-## ⚙️ Technology Stack
+## 🛠️ 6. Technologies Used
 
 | Component | Technologies |
 |---|---|
@@ -131,31 +150,10 @@ The application follows a modular full-stack architecture.
 | Authentication | JWT |
 | Deployment | Docker, Docker Compose |
 
-## 📸 Application Screenshots
-
-Screenshots of the actual application will be available in:
-
-`docs/screenshots/`
-
-### Application interface
-
-![Application interface](docs/screenshots/dashboard.png)
-
-### Disease diagnosis
-
-![Disease diagnosis](docs/screenshots/diagnosis.png)
-
-### Diagnostic history
-
-![Diagnostic history](docs/screenshots/history.png)
-
-*Replace these example paths with the actual screenshots available in the repository.*
-
-## 📂 Project Structure
+## 📁 7. Project Structure
 
 ```text
 dattier-app/
-│
 ├── backend/
 │   ├── alembic/
 │   ├── app/
@@ -172,31 +170,25 @@ dattier-app/
 │   │   │   └── visualization.py
 │   │   ├── schemas/
 │   │   ├── scripts/
-│   │   ├── services/
-│   │   └── main.py
-│   ├── Dockerfile
-│   └── requirements.txt
-│
+│   │   └── services/
+│   ├── requirements.txt
+│   └── Dockerfile
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
 │   │   ├── context/
 │   │   ├── lib/
-│   │   ├── pages/
-│   │   ├── App.jsx
-│   │   └── main.jsx
+│   │   └── pages/
 │   └── package.json
-│
 ├── docs/
 │   └── screenshots/
-│
 ├── docker-compose.yml
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-## 🚀 Installation and Execution
+## 🚀 8. Installation and Configuration
 
 ### Prerequisites
 
@@ -208,7 +200,7 @@ dattier-app/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Amine/dattier-app-v2.git
+git clone https://github.com/Amine-Lmekkeddem/dattier-app-v2.git
 cd dattier-app-v2
 ```
 
@@ -224,18 +216,15 @@ For production, use secure credentials and a strong JWT secret.
 
 ### 3. Configure AI model artifacts
 
-Place the following files in:
+Place the required trained model artifacts in:
 
-`backend/app/ml/artifacts/`
-
-- `best_model.pt`
-- `ood_reference.pt`
-- `quality_thresholds.pkl`
-- `temperature.json`
+```text
+backend/app/ml/artifacts/
+```
 
 These artifacts are not included in the public repository.
 
-Refer to `backend/app/ml/artifacts/README.md` for further instructions.
+Refer to `backend/app/ml/artifacts/README.md` for the required files and configuration instructions.
 
 ### 4. Build and start the application
 
@@ -254,11 +243,53 @@ docker compose up --build
 
 The frontend port depends on the Docker Compose configuration.
 
-## 🗄️ Database Management
+### Stop the application
+
+```bash
+docker compose down
+```
+
+## 📸 9. Application Screenshots
+
+Screenshots of the application are available in `docs/screenshots/`.
+
+### Application Dashboard
+
+![Application Dashboard](docs/screenshots/dashboard.png)
+
+### AI Disease Diagnosis
+
+![Disease Diagnosis](docs/screenshots/diagnosis.png)
+
+### Diagnostic History
+
+![Diagnostic History](docs/screenshots/history.png)
+
+### Agricultural Parcels
+
+![Parcels Management](docs/screenshots/parcels.png)
+
+### Regions Management
+
+![Regions Management](docs/screenshots/regions.png)
+
+### User Management
+
+![Users Management](docs/screenshots/users.png)
+
+## 📚 10. API Documentation
+
+The backend exposes REST API endpoints through FastAPI.
+
+Interactive API documentation is available at:
+
+http://localhost:8000/docs
+
+## 🗄️ 11. Database Management
 
 The application uses PostgreSQL with PostGIS for relational and geographic data management.
 
-Database migrations are managed through Alembic.
+SQLAlchemy handles database interactions, while Alembic manages schema migrations.
 
 Apply migrations using:
 
@@ -266,7 +297,7 @@ Apply migrations using:
 docker compose exec backend alembic upgrade head
 ```
 
-## 🔐 Security
+## 🔐 12. Security
 
 The application integrates several security mechanisms:
 
@@ -277,17 +308,25 @@ The application integrates several security mechanisms:
 - Sensitive files excluded from version control.
 - Model artifacts stored outside the public repository.
 
-## 🔗 Integration with Other Project Phases
+## 🔗 13. Integration with Other Project Phases
 
-Dattier App V2 is part of a larger project architecture.
+Dattier App V2 is part of a larger three-phase project architecture.
 
-- **Phase 1 — Dattier Disease Detection:** [Deep learning model and inference pipeline](https://github.com/Amine-Lmekkeddem/dattier-ml.git)
+| Phase | Project | Main Responsibility |
+|---|---|---|
+| Phase 1 | Dattier Disease Detection | Deep learning model and inference pipeline |
+| Phase 2 | Dattier App V2 | Full-stack application and agricultural management |
+| Phase 3 | PalmierScan | Public diagnosis platform and continuous learning |
+
+Related repositories:
+
+- **Phase 1 — Dattier Disease Detection:** [Deep learning model and inference pipeline](https://github.com/Amine-Lmekkeddem/dattier-ml)
 - **Phase 2 — Dattier App V2:** Current repository.
-- **Phase 3 — PalmierScan:** [Public diagnosis platform](https://github.com/Amine-Lmekkeddem/dattier-platform.git)
+- **Phase 3 — PalmierScan:** [Public diagnosis platform](https://github.com/Amine-Lmekkeddem/dattier-platform)
 
 The integration between phases enables the reuse of the trained AI model while keeping each application independently maintainable.
 
-## ⚠️ Limitations
+## ⚠️ 14. Limitations
 
 - Diagnosis reliability depends on the quality and representativeness of the training dataset.
 - Predictions may be less reliable on images from environments different from the training data.
@@ -295,7 +334,7 @@ The integration between phases enables the reuse of the trained AI model while k
 - Grad-CAM provides visual explanations, not proof of biological causality.
 - The application is a decision-support tool and does not replace an agricultural expert.
 
-## 🛠️ Development Roadmap
+## 🛣️ 15. Development Roadmap
 
 | Sprint | Description |
 |---|---|
@@ -307,8 +346,11 @@ The integration between phases enables the reuse of the trained AI model while k
 
 ## 👨‍💻 Author
 
-Developed as an academic and engineering project combining:
+**Amine**
 
+Master's student in Artificial Intelligence and Data Science.
+
+Project combining:
 - Artificial Intelligence
 - Deep Learning
 - Computer Vision
